@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glyphicles.dev/schema/events/_envelope.schema.json",
+  "title": "Glyphicle Event Envelope",
+  "description": "The common envelope every Glyphicles event carries. Event-type-specific schemas extend this by constraining the 'payload' field.",
+  "type": "object",
+  "required": ["event_id", "event_type", "plan_id", "actor", "actor_class", "timestamp", "payload", "hash"],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+      "description": "ULID. Sortable, unique, no coordination cost."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "plan_created",
+        "plan_baselined",
+        "plan_closed",
+        "glyphicle_added",
+        "glyphicle_started",
+        "glyphicle_completed",
+        "glyphicle_replanned",
+        "resource_pool_declared",
+        "resource_state_observed",
+        "lap_started",
+        "lap_completed",
+        "herd_member_event"
+      ]
+    },
+    "predecessor_id": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+        { "type": "null" }
+      ],
+      "description": "ULID of the event this was computed against. Null only for the very first event in a plan."
+    },
+    "plan_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "actor": {
+      "type": "string",
+      "description": "Identifier of the entity appending this event."
+    },
+    "actor_class": {
+      "type": "string",
+      "enum": ["human", "optimiser", "agent", "system"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601. AEST primary; UTC representation acceptable. Resolution to milliseconds."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-type-specific payload. Validated against the event_type's schema."
+    },
+    "rationale": {
+      "oneOf": [
+        { "type": "object" },
+        { "type": "null" }
+      ],
+      "description": "Structured metadata explaining why the event was appended. Required when actor_class is 'optimiser'."
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the canonicalised event including predecessor_id. Forms the Merkle chain."
+    }
+  }
+}

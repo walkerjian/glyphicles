@@ -1,0 +1,15 @@
+Glyphicles — Implementation License
+======================================
+
+To be selected. Candidates: Apache 2.0 (recommended, defensive — patent grant,
+attribution survives forks) or MIT (lighter, more permissive).
+
+This file is a placeholder. The implementation license covers the reference
+code in src/, schema files, examples, and other directly-executable artefacts.
+
+The conceptual framework is licensed separately — see LICENSE-FRAMEWORK.
+
+Decision deferred to v0.2. Until the decision is made, all rights are reserved
+and no use beyond reading the source is implicitly granted.
+
+— Joseph Ian Walker, 2026-05-01

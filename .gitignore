@@ -1,0 +1,70 @@
+# Glyphicles .gitignore
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.\#*
+\#*\#
+
+# Python (when src/ lands)
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+build/
+dist/
+
+# Node / TypeScript (for dashboard/)
+node_modules/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+.yarn/
+*.tsbuildinfo
+
+# Database artefacts (never commit data)
+*.mdf
+*.ldf
+*.bak
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Local config
+.env
+.env.local
+*.local.json
+secrets/
+
+# Build / coverage output
+coverage/
+htmlcov/
+.coverage
+.tox/
+.nox/
+
+# Documentation builds
+docs/_build/
+docs/.cache/
+
+# Temporary
+*.tmp
+*.bak
+*.orig

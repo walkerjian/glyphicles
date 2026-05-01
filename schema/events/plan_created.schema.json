@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glyphicles.dev/schema/events/plan_created.schema.json",
+  "title": "plan_created event payload",
+  "description": "A new plan exists. PROV-O: prov:Activity of class glyph:PlanCreation.",
+  "type": "object",
+  "required": ["name", "owner"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "string",
+      "description": "Identifier of the human or organisation that owns this plan."
+    },
+    "ontology_context": {
+      "type": "array",
+      "items": { "type": "string", "format": "uri" },
+      "description": "JSON-LD contexts that apply to this plan's events and entities."
+    },
+    "parent_plan_id": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+        { "type": "null" }
+      ],
+      "description": "ULID of the parent plan if this is a sub-plan, null for top-level."
+    }
+  }
+}

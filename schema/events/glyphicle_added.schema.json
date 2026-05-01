@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://glyphicles.dev/schema/events/glyphicle_added.schema.json",
+  "title": "glyphicle_added event payload",
+  "description": "A new glyphicle is part of the plan. Declares a prov:Activity that will happen.",
+  "type": "object",
+  "required": ["glyphicle_id", "glyphicle_class", "substrate_ref"],
+  "properties": {
+    "glyphicle_id": {
+      "type": "string",
+      "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "glyphicle_class": {
+      "type": "string",
+      "description": "Type/class identifier. Examples: claude_invocation, shell_command, http_request, mcp_call, human_task."
+    },
+    "planned_start": {
+      "oneOf": [
+        { "type": "string", "format": "date-time" },
+        {
+          "type": "object",
+          "required": ["relative_to"],
+          "properties": {
+            "relative_to": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+            "offset_seconds": { "type": "number" }
+          }
+        }
+      ]
+    },
+    "planned_duration": {
+      "oneOf": [
+        { "type": "object", "required": ["seconds"], "properties": { "seconds": { "type": "number", "minimum": 0 } } },
+        { "type": "object", "required": ["distribution_ref"], "properties": { "distribution_ref": { "type": "string" } } }
+      ]
+    },
+    "resource_demands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pool_id", "quantity"],
+        "properties": {
+          "pool_id": { "type": "string" },
+          "quantity": { "type": "number", "minimum": 0 },
+          "duration_seconds": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "substrate_ref": {
+      "type": "object",
+      "description": "Opaque to Glyphicles, meaningful to the executor.",
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "description": "Executor identifier. Examples: shell, http, mcp, function, human."
+        }
+      },
+      "additionalProperties": true
+    },
+    "depends_on": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$" },
+      "description": "Glyphicle IDs this requires."
+    }
+  }
+}

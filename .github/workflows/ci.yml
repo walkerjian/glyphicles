@@ -1,0 +1,22 @@
+name: ci
+
+# Placeholder workflow. Actual CI configuration will be added once the
+# language and runtime decision is made (ADR-0005, pending) and the
+# prototype begins.
+#
+# Anticipated jobs:
+# - Lint and format check (language-specific)
+# - JSON Schema validation of all event schemas
+# - Unit tests
+# - Integration tests against SQL Server in Docker
+# - Markdown link check across docs/
+
+on:
+  workflow_dispatch:
+
+jobs:
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello
+        run: echo "Glyphicles CI placeholder. Real workflow lands with the prototype."

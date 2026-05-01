@@ -1,0 +1,17 @@
+Glyphicles — Framework License
+=================================
+
+To be selected. Candidate: Hadal Commons License (consistent with the broader
+liber-lobidoris work by the same author).
+
+This file is a placeholder. The framework license covers the conceptual
+architecture, the manifest, the event schema design, the algorithmic stance,
+and other elements that constitute Glyphicles as a designed system rather
+than as code.
+
+The reference implementation is licensed separately — see
+LICENSE-IMPLEMENTATION.
+
+Decision deferred to v0.2.
+
+— Joseph Ian Walker, 2026-05-01

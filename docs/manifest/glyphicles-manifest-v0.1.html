@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<title>Glyphicles — Section-0 Manifest v0.1</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 52em; margin: 2em auto; padding: 0 1.5em; line-height: 1.5; color: #222; }
+  h1, h2, h3 { font-family: "Helvetica Neue", Arial, sans-serif; }
+  h1 { border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+  h2 { margin-top: 1.8em; border-bottom: 1px solid #999; padding-bottom: 0.2em; }
+  h3 { margin-top: 1.4em; color: #444; }
+  code, pre { font-family: "Monaco", "Menlo", monospace; }
+  pre { background: #f4f4f4; padding: 0.8em 1em; border-left: 3px solid #888; overflow-x: auto; }
+  code { background: #f4f4f4; padding: 0.1em 0.3em; }
+  pre code { background: none; padding: 0; }
+  .section-0 { background: #fafafa; border: 1px solid #ccc; padding: 1em 1.5em; margin-bottom: 2em; font-size: 0.92em; }
+  .section-0 dt { font-weight: bold; margin-top: 0.4em; }
+  .section-0 dd { margin-left: 1.5em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 0.5em 0.7em; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  blockquote { border-left: 3px solid #888; margin-left: 0; padding-left: 1em; color: #555; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- SECTION 0 — PROVENANCE, IDENTITY, AND CONTEXT                -->
+<!-- ============================================================ -->
+<section class="section-0">
+<h2 style="margin-top:0">Section 0 — Provenance &amp; Identity</h2>
+<dl>
+  <dt>Project</dt>
+  <dd>Glyphicles</dd>
+
+  <dt>Document</dt>
+  <dd>Section-0 Manifest, version 0.1 (initial draft)</dd>
+
+  <dt>Author</dt>
+  <dd>Joseph Ian Walker (walkerjian)</dd>
+
+  <dt>Originated</dt>
+  <dd>2026-05-01, AEST (UTC+10), Rockhampton, Queensland, Australia</dd>
+
+  <dt>Naming session</dt>
+  <dd>Glyphicles named in conversation 2026-05-01 morning whiffle. Etymology: <em>glyph</em> (unit of inscribed meaning, Greek <em>gluphē</em>, "carving") + <em>-cles</em> (Greek heroic suffix, from <em>kleos</em>, "renown"). Each glyphicle is an atomic unit of work that accrues a chronicle of its deeds. Suffix also evokes <em>-icles</em> as in particles, corpuscles, vesicles — small discrete units whose ensemble behaviour is the actual subject of study. Portmanteau resonance with <em>chronicles</em> is intentional and aligns with the broader Chronicles of Q corpus.</dd>
+
+  <dt>Chronicles of Q anchor</dt>
+  <dd>COQ-2026-05-01-GLYPHICLES-MANIFEST-V0.1</dd>
+
+  <dt>Lineage</dt>
+  <dd>Descends from MSProject's resource-and-timeline data model (Walker pioneered Project Server / Exchange / SharePoint / BizTalk integration patterns at the enterprise consultant level), BizTalk Server orchestration designer paradigm (shapes-with-ports as deployable orchestrations), HPC scheduler ergonomics (Slurm-lineage observability and resource accounting), and event-sourcing tradition (Datomic, Event Store, temporal databases). Distinct from LangGraph/Langflow/Airflow lineage by inverting the design priority: planning-and-observation is the first-class surface; execution is delegated to substrate runtimes.</dd>
+
+  <dt>Operating framework context</dt>
+  <dd>Glyphicles is one projection of the brachistodynamic holonomic flow over a parsimonious manifold (named 2026-04-22, see COQ-2026-04-22-ACADEMIA-MIRROR-10 through -12). The conserved motion across projects manifests here as the unification of temporal planning, resource accounting, and cryptographically-anchored provenance into a single legible substrate.</dd>
+
+  <dt>Status</dt>
+  <dd>v0.1 — design crystallised through extended whiffle session 2026-05-01. Architecture skeleton complete; event schema specified at working-subset level (12 events); substrate decision committed (SQL Server Developer Edition for prototyping, with portability discipline maintained). Ready for prototype scaffolding.</dd>
+
+  <dt>License</dt>
+  <dd>To be determined. Candidate: Hadal Commons License (consistent with liber-lobidoris) for the conceptual framework; permissive open-source license for the reference implementation. Decision deferred to v0.2.</dd>
+
+  <dt>Repository</dt>
+  <dd>To be created at <code>walkerjian/glyphicles</code> on GitHub. Local working directory <code>~/dev/aidev/glyphicles/</code>.</dd>
+</dl>
+</section>
+
+<!-- ============================================================ -->
+<!-- ABSTRACT                                                     -->
+<!-- ============================================================ -->
+<h1>Glyphicles</h1>
+
+<h2>Abstract</h2>
+
+<p>Glyphicles is a Gantt/PERT-pivot planning and observation layer for orchestrated work — agent herds, distributed bots, HPC jobs, lab automation, build pipelines, or any process composed of discrete operations with declared temporal extent and resource cost. The unit is the <em>glyphicle</em>: an atomic operation with identity, planned and actual timing, declared dependencies, declared resource demands, and an execution substrate reference. Plans are event-sourced over a real RDBMS's transaction log, giving ACID guarantees against hallucinatory drift (the failure mode where plan state diverges from the actual history of work, by analogy with LLM confabulation under unmanaged context). The visual surface is Gantt-native with lapping (recurring or evolving plans trace orbits whose deviations are diagnostic) and herd rollups (collapsed views of large parallel ensembles). Optimisation is performed by transparent algorithms — linear programming for resource allocation, model-predictive control for closed-loop replanning, queueing theory for capacity sizing, with bandits reserved for routing under uncertainty and Lanchester equations reserved for adversarial sub-problems — with every optimiser decision logged as an event with attached rationale, so the dashboard is also an explanation surface.</p>
+
+<!-- ============================================================ -->
+<!-- MOTIVATION                                                   -->
+<!-- ============================================================ -->
+<h2>Motivation</h2>
+
+<p>The current generation of agent orchestration tools — LangGraph, Langflow, CrewAI, Dify, Flowise, n8n+AI — descends from a node-graph tradition that treats topology as primary and time as derived. The HPC-lineage tools — Slurm, Airflow, Temporal, Prefect — treat execution as primary and provide planning surfaces that are afterthoughts at best. Neither tradition provides a planning-and-observation surface where time, resources, costs, dependencies, and live execution state are co-legible, and neither provides transparent optimisation under explicit constraints.</p>
+
+<p>The MSProject paradigm — resource pools with capacity and cost rates, tasks with durations and dependencies, baselines for drift comparison, Gantt and PERT as dual views of the same data model — has been the right shape for this for forty years, and its absence from the agent-era stack is conspicuous. The reason it has not been ported is that MSProject's <em>plan-then-execute</em> assumption fails for agentic systems where plans are generated, revised, and extended during execution. The fix is to keep the data model and replace the static plan with a live event-sourced plan that admits a bootstrap and adapts as the work proceeds. The lap concept — plans that recur or never terminate, accruing distributions of behaviour over each pass — extends the paradigm naturally to the operational reality of bot herds and long-running orchestrations.</p>
+
+<p>The transparency requirement is non-negotiable. An optimiser whose decisions cannot be queried for their reasoning is a black box, and a black box in the orchestration layer is incompatible with the auditability requirements of any serious operational deployment. This excludes reinforcement-learning-as-default and commits to algorithmic families (LP, MPC, queueing, bandits) whose decision rationales are structurally inspectable.</p>
+
+<!-- ============================================================ -->
+<!-- DATA MODEL                                                   -->
+<!-- ============================================================ -->
+<h2>Data Model</h2>
+
+<h3>Glyphicle</h3>
+<p>The atomic unit. A glyphicle has:</p>
+<ul>
+  <li><strong>Identity:</strong> stable ID (ULID), class, version</li>
+  <li><strong>Temporal extent:</strong> planned start, planned duration (point estimate or distribution reference), actual start and duration once executed</li>
+  <li><strong>Dependencies:</strong> list of upstream glyphicle IDs whose completion or output this requires</li>
+  <li><strong>Resource demands:</strong> list of (resource pool, quantity, duration) triples</li>
+  <li><strong>Execution substrate reference:</strong> opaque to Glyphicles, meaningful to the executor — a shell command, an MCP call, an HTTP request, a function reference, a human task descriptor</li>
+  <li><strong>Result and state:</strong> running, succeeded, failed, retrying, paused, with structured detail</li>
+  <li><strong>Streams:</strong> stdout-equivalent, stderr-equivalent, structured events (not all glyphicle classes produce all streams)</li>
+  <li><strong>Provenance:</strong> created-by, created-when, parent plan, parent context (PROV-O <code>prov:Activity</code>)</li>
+</ul>
+
+<h3>Resource pool</h3>
+<p>Resources exist independently of any single plan. A resource pool has identity and class (aligned to OpenTelemetry semantic conventions and CIM where applicable), declared capacity (rate limits, max concurrency, calendar), declared cost rates (per-unit-time, per-unit-work), and an observable current state (load, available capacity, observed cost, health). State observations form a separate event stream consumed by the optimiser.</p>
+
+<h3>Plan</h3>
+<p>A plan is the container for glyphicles, dependencies, and resource assignments. Plans are <em>event-sourced</em>: the canonical state is the fold over the validated event log, not a mutable document. Plans can be baselined (snapshotted as named reference points for drift comparison), can lap (the same plan structure executes repeatedly with per-lap statistics accruing), and can nest (a glyphicle can itself be a sub-plan, enabling hierarchical rollups for herd-scale visualisation).</p>
+
+<h3>Lap</h3>
+<p>A logical span of the event log demarcated by <code>lap_started</code> and <code>lap_completed</code> events. Per-lap statistics — total cost, total duration, success/failure counts, distribution snapshots per glyphicle class — are folded over the events in the span. Comparing laps is comparing folds. Anomaly detection on a lap is anomaly detection on the fold relative to the accrued historical distribution. Plans that never terminate are plans with continuous laps.</p>
+
+<h3>Herd</h3>
+<p>A herd is a set of glyphicles operating in parallel under a parent plan, treated as an aggregate for visualisation. Herd events are wrapped via <code>herd_member_event</code> to keep parent-plan event streams legible at scale. Drill-down expands the herd to per-member detail; rollup collapses to herd-level aggregate state.</p>
+
+<!-- ============================================================ -->
+<!-- EVENT SCHEMA                                                 -->
+<!-- ============================================================ -->
+<h2>Event Schema (working subset, v0.1)</h2>
+
+<h3>Envelope</h3>
+<p>Every event carries the same envelope:</p>
+<pre><code>{
+  "event_id":      ULID,           // sortable, unique, no coordination cost
+  "event_type":    string,         // one of the 12 below
+  "predecessor_id": ULID | null,   // event_id this was computed against
+  "plan_id":       ULID,           // which plan this event belongs to
+  "actor":         string,         // ID of the appender
+  "actor_class":   "human" | "optimiser" | "agent" | "system",
+  "timestamp":     ISO-8601,       // AEST primary, UTC alongside
+  "payload":       object,         // event-type-specific, schema-validated
+  "rationale":     object | null,  // structured metadata; required for optimiser events
+  "hash":          SHA-256         // content-addressed Merkle chain
+}</code></pre>
+
+<h3>Cluster 1 — Plan lifecycle</h3>
+<table>
+<tr><th>Event</th><th>Purpose</th><th>Key payload fields</th></tr>
+<tr>
+  <td><code>plan_created</code></td>
+  <td>A new plan exists.</td>
+  <td>name, description, owner, ontology_context, parent_plan_id (null for top-level)</td>
+</tr>
+<tr>
+  <td><code>plan_baselined</code></td>
+  <td>Current plan state frozen as named baseline for drift comparison. Multiple baselines per plan allowed.</td>
+  <td>baseline_label, snapshot_event_id</td>
+</tr>
+<tr>
+  <td><code>plan_closed</code></td>
+  <td>Plan no longer accepts events. Event log becomes immutable.</td>
+  <td>reason ("completed" | "abandoned" | "superseded_by"), successor_plan_id (optional)</td>
+</tr>
+</table>
+
+<h3>Cluster 2 — Glyphicle lifecycle</h3>
+<table>
+<tr><th>Event</th><th>Purpose</th><th>Key payload fields</th></tr>
+<tr>
+  <td><code>glyphicle_added</code></td>
+  <td>New glyphicle declared as part of the plan.</td>
+  <td>glyphicle_id, glyphicle_class, planned_start, planned_duration, resource_demands[], substrate_ref, depends_on[]</td>
+</tr>
+<tr>
+  <td><code>glyphicle_started</code></td>
+  <td>Execution began.</td>
+  <td>glyphicle_id, actual_start, assigned_resources[]</td>
+</tr>
+<tr>
+  <td><code>glyphicle_completed</code></td>
+  <td>Execution finished (success, failure, or cancellation).</td>
+  <td>glyphicle_id, actual_end, outcome, result_ref, error_summary, accrued_cost</td>
+</tr>
+<tr>
+  <td><code>glyphicle_replanned</code></td>
+  <td>Mid-flight mutation of a glyphicle's planned attributes. Optimiser-emitted events live here.</td>
+  <td>glyphicle_id, changed_fields, new_values, reason_class ("optimiser_decision" | "human_edit" | "dependency_resolution" | "resource_unavailable")</td>
+</tr>
+</table>
+
+<h3>Cluster 3 — Resource lifecycle</h3>
+<table>
+<tr><th>Event</th><th>Purpose</th><th>Key payload fields</th></tr>
+<tr>
+  <td><code>resource_pool_declared</code></td>
+  <td>A resource pool exists and can be assigned to glyphicles. Pools are global, not plan-scoped.</td>
+  <td>pool_id, pool_class (aligned to OTel/CIM), capacity, cost_rates</td>
+</tr>
+<tr>
+  <td><code>resource_state_observed</code></td>
+  <td>Current state of a resource pool. High-frequency stream consumed by the optimiser.</td>
+  <td>pool_id, observation_timestamp, current_load, available_capacity, observed_cost_rate, health_state</td>
+</tr>
+</table>
+
+<h3>Cluster 4 — Lap and herd</h3>
+<table>
+<tr><th>Event</th><th>Purpose</th><th>Key payload fields</th></tr>
+<tr>
+  <td><code>lap_started</code></td>
+  <td>A new lap of the plan begins.</td>
+  <td>lap_id, lap_number, parent_lap_id (for nested laps), started_at</td>
+</tr>
+<tr>
+  <td><code>lap_completed</code></td>
+  <td>The lap finished. Summary stats cached; redundant with the fold but speeds queries.</td>
+  <td>lap_id, completed_at, summary_stats (folded over events in the lap)</td>
+</tr>
+<tr>
+  <td><code>herd_member_event</code></td>
+  <td>Wrapper for high-cardinality herd activity. The wrapped event retains its own validation rules.</td>
+  <td>herd_id, member_id, wrapped_event</td>
+</tr>
+</table>
+
+<h3>Extension points (deferred to later versions)</h3>
+<ul>
+  <li>Plan branching and merging: <code>plan_branched</code>, <code>plan_merged</code></li>
+  <li>Human-in-the-loop approvals: <code>approval_requested</code>, <code>approval_granted</code>, <code>approval_denied</code></li>
+  <li>Explicit dependency satisfaction (currently inferred): <code>dependency_satisfied</code></li>
+  <li>Inter-plan messaging: <code>message_sent</code>, <code>message_received</code></li>
+  <li>Snapshot events for replay performance: <code>snapshot_taken</code></li>
+</ul>
+<p>Each extension is a new event type with its own payload schema. The envelope is stable; the Merkle chain is preserved; old events remain replayable. Extensions are added when a real use case demands them, not preemptively.</p>
+
+<!-- ============================================================ -->
+<!-- EXECUTION MODEL                                              -->
+<!-- ============================================================ -->
+<h2>Execution Model</h2>
+
+<p>Glyphicles owns <strong>planning, observation, and optimisation</strong>. It does <strong>not</strong> own execution. Each glyphicle's <code>substrate_ref</code> points to whatever runtime is appropriate for that class:</p>
+<ul>
+  <li>Shell command → direct subprocess invocation</li>
+  <li>HTTP/MCP call → direct API call</li>
+  <li>Heavyweight workflow → dispatch to Temporal, Airflow, Slurm, or similar</li>
+  <li>Agent invocation → MCP server call</li>
+  <li>Human task → ticket created in whatever system the human uses</li>
+</ul>
+<p>This inverts the LangGraph/Airflow positioning, where the execution engine is primary and the editor is bolted on. Building a better execution engine is a Sisyphean task; building a better planning and observation surface over existing execution engines is tractable. Glyphicles' value is concentrated in the surfaces it presents (Gantt, PERT, herd rollups, lap comparison, optimiser transparency), not in the substrate it runs on.</p>
+
+<p>The <em>plan-as-event-log</em> architecture is what makes this work: any executor can append <code>glyphicle_started</code> and <code>glyphicle_completed</code> events without needing to be aware of the broader plan structure. The plan is the fold over events; executors only emit events for glyphicles they're running.</p>
+
+<!-- ============================================================ -->
+<!-- VISUAL MODEL                                                 -->
+<!-- ============================================================ -->
+<h2>Visual Model</h2>
+
+<p>The Gantt is the canonical view. Time is the spine; ordering is declared by dependencies and enforced by the scheduler; resources are rows or swim-lanes; cost burn is overlaid; live execution state is rendered into the cells (progress bars, alert states, current sub-step, retry counts, last log line). The PERT/DAG view is a derived projection — rotate the Gantt, hide the time axis, surface topology. Both views read from the same event log.</p>
+
+<p><strong>Lapping</strong> is rendered as a phase-space-portrait projection: recurring laps trace orbits, the orbit shape encodes the plan's stable behaviour, and deviations are diagnostic. A herd of bots doing similar work should produce visually similar laps; the outlier is the one to look at. This is the visual affordance no current tool provides — chat transcripts hide parallelism, traditional Gantts hide recurrence, and metric dashboards hide the shape of work.</p>
+
+<p><strong>Herd rollups</strong> collapse hundreds or thousands of parallel glyphicles into a single visual row that aggregates state, drillable to per-member detail on demand. This is the affordance Slurm and HPC tools solved with summary views; Glyphicles inherits the convention.</p>
+
+<p><strong>Optimiser transparency</strong> is rendered as queryable rationale on every replanning event. Click any optimiser-driven mutation in the Gantt and surface: which constraint was binding, what the shadow price was, what the alternatives cost, what the objective function looked like. The dashboard is also the explanation surface.</p>
+
+<!-- ============================================================ -->
+<!-- ALGORITHMIC CONTENT                                          -->
+<!-- ============================================================ -->
+<h2>Algorithmic Content</h2>
+
+<table>
+<tr><th>Algorithm family</th><th>Role</th><th>Why this and not RL</th></tr>
+<tr>
+  <td>Linear / mixed-integer programming</td>
+  <td>Resource allocation under capacity constraints with cost minimisation and deadline constraints. The default scheduler.</td>
+  <td>Solver duals expose constraint shadow prices natively; the explanation is structural.</td>
+</tr>
+<tr>
+  <td>Model-predictive control</td>
+  <td>Closed-loop replanning over a receding horizon. Re-plans next N steps every tick, executes the first step, observes, re-plans. Matches the "laps through the Gantt" framing exactly.</td>
+  <td>Explicit cost function and horizon; decisions inspectable as optimisation outputs.</td>
+</tr>
+<tr>
+  <td>Queueing theory (M/M/c, M/G/c, Jackson networks)</td>
+  <td>Capacity sizing under stochastic durations. Gives closed-form or numerical answers for steady-state queue lengths, wait times, utilisation.</td>
+  <td>Closed-form models; no opacity.</td>
+</tr>
+<tr>
+  <td>Multi-armed and contextual bandits</td>
+  <td>Model selection / endpoint routing under unknown and drifting cost-latency-quality trade-offs.</td>
+  <td>Narrower than RL; policy is interpretable; arm selection is logged.</td>
+</tr>
+<tr>
+  <td>Lanchester equations</td>
+  <td>Reserved for adversarial sub-problems — agents racing competitors, rate-limit games between herds, red-team/blue-team dynamics.</td>
+  <td>Used only where the metaphor genuinely fits; not the general scheduling primitive.</td>
+</tr>
+</table>
+
+<p>Reinforcement learning is excluded from the critical scheduling path. RL has a place in <em>learning the cost and duration distributions</em> that feed the optimisers above, but the scheduling decision itself comes from a transparent optimiser. This is a deliberate constraint, not an oversight.</p>
+
+<!-- ============================================================ -->
+<!-- SUBSTRATE                                                    -->
+<!-- ============================================================ -->
+<h2>Substrate</h2>
+
+<p>The canonical storage is a relational database with industrial-strength ACID guarantees, a journalled write-ahead log, system-versioned (temporal) tables for time-travel queries, and built-in change-data-capture for event distribution.</p>
+
+<p><strong>Initial substrate: Microsoft SQL Server Developer Edition.</strong></p>
+
+<p>Rationale: SQL Server's temporal tables (system-versioned, since 2016) provide the "what did the plan look like at time T" query natively. The transaction log provides durability. Service Broker provides asynchronous message-based event distribution between glyphicles, optimiser, and dashboard with persistence and ordering guarantees. Change Data Capture produces the event stream from table mutations natively. Column-store indexes handle the analytical workload (accrued distributions over thousands of laps). Developer Edition is free for development and learning; corporate users license as they scale. The author's deep operational familiarity with SQL Server (from Project Server / Exchange / SharePoint / BizTalk integration work) lowers the ergonomic cost dramatically.</p>
+
+<p><strong>Portability discipline.</strong> The schema is designed to be ACID-database-agnostic. SQL Server-specific features (temporal tables, Service Broker) are isolated behind interfaces. PostgreSQL is the obvious portable target — WAL, logical replication, JSONB, LISTEN/NOTIFY, plus TimescaleDB for the time-series side and the temporal_tables extension for system-versioning. SQLite is the obvious single-user target. Substrate decisions stay reversible.</p>
+
+<p><strong>Two tables, conceptually.</strong> <code>events</code> holds the envelope plus payload as JSON, system-versioned. Indexed on (plan_id, timestamp), event_type, predecessor_id. <code>materialised_state</code> holds the current folded view per plan — glyphicles, resources, laps — rebuilt from events on demand or via CDC-driven incremental update. Temporal tables on <code>materialised_state</code> give time-travel queries on the materialised view too.</p>
+
+<p>Glyphicles does <em>not</em> reinvent databases or operating systems. It is a domain-specific application that queries OS state via existing interfaces (WMI, /proc, /sys, systemd D-Bus, OS APIs, OpenTelemetry collectors, eBPF where useful), stores plan and history in a real database, and treats the OS as an external observable-and-actuatable resource.</p>
+
+<!-- ============================================================ -->
+<!-- ONTOLOGY ALIGNMENT                                           -->
+<!-- ============================================================ -->
+<h2>Ontology Alignment</h2>
+
+<p>Glyphicles does not commit to a single ontology. It maintains alignment bridges to several, with internal storage as idiomatic JSON and JSON-LD contexts declaring the mappings.</p>
+
+<table>
+<tr><th>Ontology</th><th>Role</th><th>Alignment</th></tr>
+<tr>
+  <td>PROV-O (W3C)</td>
+  <td>Causal provenance — activities, entities, agents, derivation chains.</td>
+  <td>Every event maps to <code>prov:Activity</code>; glyphicle outputs to <code>prov:Entity</code>; actors to <code>prov:Agent</code>.</td>
+</tr>
+<tr>
+  <td>OpenTelemetry semantic conventions</td>
+  <td>Resource attributes — what is this thing running where.</td>
+  <td>Resource pool classes use OTel resource conventions (<code>service.*</code>, <code>host.*</code>, <code>cloud.*</code>, <code>process.*</code>, <code>k8s.*</code>) where applicable.</td>
+</tr>
+<tr>
+  <td>CIM (DMTF Common Information Model)</td>
+  <td>Legacy enterprise infrastructure resources; native on Windows via WMI.</td>
+  <td>Resource pool classes can be imported from CIM. WMI on Windows surfaces the entire CIM tree as an addressable resource ontology.</td>
+</tr>
+<tr>
+  <td>RO-Crate (Research Object Crate)</td>
+  <td>Research-object packaging with explicit provenance, attribution, metadata.</td>
+  <td>Plan exports as RO-Crate for archival, sharing, citation. Uses Schema.org and PROV-O vocabularies natively.</td>
+</tr>
+<tr>
+  <td>SOSA/SSN</td>
+  <td>Sensor and actuator semantics — for future extensions to physical instrument control.</td>
+  <td>Reserved. Resource state observations align with <code>sosa:Observation</code> when SOSA bridge is implemented.</td>
+</tr>
+<tr>
+  <td>BPMN 2.0</td>
+  <td>Business process orchestration semantics.</td>
+  <td>Reference vocabulary for naming consistency on event types. Glyphicles does not implement BPMN; it borrows its naming discipline.</td>
+</tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- OPEN QUESTIONS                                               -->
+<!-- ============================================================ -->
+<h2>Open Questions for v0.2</h2>
+
+<ol>
+  <li><strong>License selection.</strong> Hadal Commons for the conceptual framework; permissive (MIT? Apache 2.0?) for the reference implementation. Decision pending.</li>
+  <li><strong>Visual mockup before or after working prototype.</strong> The Gantt-with-laps visual is the differentiator and getting it right early matters; the data model is more buildable but less novel. Recommendation: parallel — minimal SVG mockup of the lapping Gantt to anchor the visual paradigm, alongside the schema-and-event-log prototype.</li>
+  <li><strong>Initial executor coverage.</strong> Shell-command, HTTP, and MCP-call executors cover most cases. Which to ship first depends on first use case.</li>
+  <li><strong>First use case.</strong> Candidates: a small bot herd doing repeated work (web scraping, data collection); a lab-automation analogue using the high-vacuum surface physics background; the author's own intellectual workflow (Chronicles of Q as a manually-maintained glyphicle stream, made first-class). Selection drives executor priorities.</li>
+  <li><strong>Optimiser implementation.</strong> Which LP/MIP solver — HiGHS (open-source, modern), CBC (open-source, mature), Gurobi (commercial, fast)? Recommendation: HiGHS for the reference, with a clean solver-abstraction interface.</li>
+  <li><strong>Hallucinatory drift detection.</strong> Beyond ACID prevention of the obvious failure mode, are there higher-order drift detectors worth building — e.g. comparing the materialised state's hash against a fold-from-scratch periodically to detect storage-layer corruption? Probably yes, deferred to v0.2.</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- GLOSSARY                                                     -->
+<!-- ============================================================ -->
+<h2>Glossary</h2>
+
+<dl>
+  <dt>Glyphicle</dt><dd>Atomic unit of work. Has identity, temporal extent, dependencies, resource demands, execution substrate reference, result/state, streams, and provenance.</dd>
+
+  <dt>Plan</dt><dd>Container for glyphicles, dependencies, and resource assignments. Event-sourced; state is the fold over the validated event log.</dd>
+
+  <dt>Lap</dt><dd>A logical span of the event log demarcated by <code>lap_started</code> and <code>lap_completed</code>. Recurring or evolving plans accrue laps; per-lap statistics drive distributional learning and anomaly detection.</dd>
+
+  <dt>Herd</dt><dd>A set of glyphicles operating in parallel under a parent plan, treated as an aggregate for visualisation. Wrapped via <code>herd_member_event</code> to keep parent event streams legible at scale.</dd>
+
+  <dt>Hallucinatory drift</dt><dd>The failure mode where plan state diverges from the actual history of work. Cross-domain term unifying database-consistency-failure (state drifts from ground truth via unmanaged mutations) with LLM-confabulation (context accumulates inconsistencies). Coined 2026-05-01 in the naming session for this manifest. Prevented by ACID guarantees on the event log and by deriving plan state as a fold over validated events rather than maintaining a mutable plan document.</dd>
+
+  <dt>Sending in the deltas</dt><dd>The author's term for diagnostic provocation as system identification. Sharp impulse, broad frequency content, observe the resonance structure. From physics (Dirac delta as test signal, Q-factor as resonance sharpness). Method, not a Glyphicles feature, but the diagnostic disposition shaped the design conversation.</dd>
+
+  <dt>Supra-CRUD</dt><dd>The level above plain create/read/update/delete where the unit of mutation is a valid plan transformation rather than an arbitrary field edit. The 12 event types in this manifest live at the supra-CRUD level.</dd>
+</dl>
+
+<!-- ============================================================ -->
+<!-- END                                                          -->
+<!-- ============================================================ -->
+
+<hr>
+<p style="font-size: 0.85em; color: #666; text-align: center;">
+Glyphicles Section-0 Manifest v0.1 — drafted 2026-05-01, Rockhampton AEST — COQ-2026-05-01-GLYPHICLES-MANIFEST-V0.1
+</p>
+
+</body>
+</html>
